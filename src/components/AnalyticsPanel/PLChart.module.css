@@ -1,0 +1,14 @@
+.container {
+  width: 100%;
+  padding: 8px 0;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+}

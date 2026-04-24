@@ -1,0 +1,252 @@
+/* StrategyDocs.module.css */
+
+.container {
+  padding: 16px 20px;
+  overflow-y: auto;
+  height: 100%;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c8c8d8;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.section {
+  margin-bottom: 28px;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8b8bcc;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e1e35;
+}
+
+.text {
+  margin: 0 0 10px;
+  color: #a0a0b8;
+}
+
+.subTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7070a0;
+  margin: 14px 0 8px;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #6a6a8a;
+  padding: 8px 10px;
+  background: #0f0f1e;
+  border-left: 3px solid #2a2a4a;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ── Inline code ─────────────────────────────────────────────────────────── */
+
+.container code {
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 12px;
+  background: #16162a;
+  color: #a8a8e8;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid #2a2a44;
+}
+
+/* ── Code block ─────────────────────────────────────────────────────────── */
+
+.codeBlock {
+  position: relative;
+  background: #0d0d1f;
+  border: 1px solid #1e1e35;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.codeBlock pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 12px;
+  color: #b0b0d8;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.7;
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table th {
+  text-align: left;
+  padding: 6px 10px;
+  background: #0f0f22;
+  color: #6060a0;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #1e1e35;
+}
+
+.table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #14142a;
+  color: #a8a8c8;
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover td {
+  background: #0f0f22;
+}
+
+.type {
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 11px;
+  color: #7b9fd4;
+}
+
+.payout {
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+/* ── Rules list ──────────────────────────────────────────────────────────── */
+
+.ruleList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ruleList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: #9090b0;
+  line-height: 1.5;
+}
+
+.ok   { color: #4ade80; flex-shrink: 0; font-size: 13px; }
+.warn { color: #f87171; flex-shrink: 0; font-size: 13px; }
+.info { color: #60a5fa; flex-shrink: 0; font-size: 13px; }
+
+/* ── Snippet grid ────────────────────────────────────────────────────────── */
+
+.snippetGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.snippetCard {
+  background: #0d0d1f;
+  border: 1px solid #1e1e35;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.snippetHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px 12px 8px;
+  gap: 8px;
+  background: #0f0f24;
+  border-bottom: 1px solid #1a1a30;
+}
+
+.snippetTitle {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #c0c0e0;
+}
+
+.snippetDesc {
+  display: block;
+  font-size: 11px;
+  color: #60607a;
+  margin-top: 2px;
+}
+
+.snippetActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.snippetCode {
+  margin: 0;
+  padding: 10px 14px;
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 11.5px;
+  color: #9090c0;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.65;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
+.copyBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: #1a1a30;
+  border: 1px solid #2a2a44;
+  border-radius: 4px;
+  color: #6060a0;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.copyBtn:hover {
+  background: #22223a;
+  color: #a0a0e0;
+}
+
+.insertBtn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #1a2040;
+  border: 1px solid #2a3560;
+  border-radius: 4px;
+  color: #7090e0;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.insertBtn:hover {
+  background: #222a50;
+  color: #90aaff;
+}

@@ -1,0 +1,36 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #12121e;
+  border-top: 1px solid #2a2a3e;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ccc;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sectionLabel {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chartSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

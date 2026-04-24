@@ -1,0 +1,93 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Tab bar ─────────────────────────────────────────────────────────────── */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e1e30;
+  flex-shrink: 0;
+  min-height: 38px;
+  padding-right: 8px;
+}
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.tab {
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555570;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  height: 38px;
+}
+
+.tab:hover {
+  color: #8888aa;
+}
+
+.tabActive {
+  color: #a0a0d0;
+  border-bottom-color: #5555aa;
+}
+
+/* ── Editor / Docs areas ─────────────────────────────────────────────────── */
+
+.editorWrapper {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.docsWrapper {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #2a0a0a;
+  border-top: 1px solid #aa2222;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.errorType {
+  color: #f87171;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.errorMessage {
+  color: #fca5a5;
+  flex: 1;
+}
+
+.errorLine {
+  color: #888;
+  flex-shrink: 0;
+}

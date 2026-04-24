@@ -1,0 +1,54 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bet {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.betLabel {
+  color: #aaa;
+}
+
+.betAmount {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.profit {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px;
+}
+
+.win {
+  color: #4ade80;
+}
+
+.loss {
+  color: #f87171;
+}
+
+.empty {
+  color: #666;
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+  padding: 8px;
+}

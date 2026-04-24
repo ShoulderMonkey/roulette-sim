@@ -1,0 +1,69 @@
+.container {
+  padding: 4px 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.label {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.values {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.separator {
+  color: #555;
+}
+
+.initial {
+  color: #aaa;
+}
+
+.target {
+  color: #a78bfa;
+}
+
+.track {
+  position: relative;
+  height: 12px;
+  background: #2a2a3e;
+  border-radius: 6px;
+  overflow: visible;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  background: #888;
+  transform: translateX(-50%);
+}
+
+.targetMarker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  background: #a78bfa;
+  transform: translateX(-50%);
+}
