@@ -1,0 +1,39 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.empty {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 13px;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  padding: 0 10px;
+}
+
+.legendGreen {
+  color: #4ade80;
+}
+
+.legendRed {
+  color: #ef4444;
+}
+
+.legendYellow {
+  color: #facc15;
+}
+
+.legendNote {
+  color: #666;
+  margin-left: auto;
+}

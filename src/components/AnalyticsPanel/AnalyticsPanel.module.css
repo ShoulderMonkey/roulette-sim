@@ -7,13 +7,54 @@
   border-top: 1px solid #2a2a3e;
 }
 
-.title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #ccc;
-  margin: 0;
+.tabBar {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #2a2a3e;
+  padding-bottom: 8px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px 6px 0 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #666;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+}
+
+.tab:hover:not(:disabled) {
+  color: #aaa;
+  background: #1a1a2e;
+}
+
+.tabActive {
+  color: #ccc;
+  background: #1a1a2e;
+  border-color: #2a2a3e;
+  border-bottom-color: #12121e;
+}
+
+.tabDisabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tabBadge {
+  background: #2a2a4e;
+  color: #4ade80;
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .sectionLabel {

@@ -1,11 +1,21 @@
 // src/components/App.tsx
+// MODIFIED 2026-04-25: added multi-run (Monte Carlo) state and handler
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Sidebar } from './Sidebar/Sidebar';
 import { EditorPanel } from './EditorPanel/EditorPanel';
 import { SimulationPanel } from './SimulationPanel/SimulationPanel';
 import { AnalyticsPanel } from './AnalyticsPanel/AnalyticsPanel';
 import { compileStrategy, isCompileError, type CompileError } from '../engine/strategyRunner';
-import { spinWheel, resolveBets, type SimulationConfig, type SimulationResult, type SpinRecord } from '../engine/rouletteEngine';
+import {
+  spinWheel,
+  resolveBets,
+  runSimulation,
+  computeMultiRunResult,
+  type SimulationConfig,
+  type SimulationResult,
+  type MultiRunResult,
+  type SpinRecord,
+} from '../engine/rouletteEngine';
 // MODIFIED 2026-04-24: added liveRecords for real-time P&L chart update during animated simulation
 import { loadStrategies, saveStrategy, deleteStrategy, updateStrategy, type SavedStrategy } from '../store/strategyStore';
 import type { Strategy, StrategyContext, SpinResult, SpinBets } from '../types/strategy';
@@ -29,12 +39,17 @@ export function App() {
   const [compileError, setCompileError] = useState<CompileError | null>(null);
   const [isCompiling, setIsCompiling] = useState(false);
 
-  // Stato simulazione
+  // Stato simulazione singola
   const [lastRecord, setLastRecord] = useState<SpinRecord | null>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [currentBankroll, setCurrentBankroll] = useState(config.initialBankroll);
   const [finalResult, setFinalResult] = useState<SimulationResult | null>(null);
   const [liveRecords, setLiveRecords] = useState<SpinRecord[]>([]);
+
+  // Stato multi-run
+  const [numRuns, setNumRuns] = useState(100);
+  const [isMultiRunning, setIsMultiRunning] = useState(false);
+  const [multiRunResult, setMultiRunResult] = useState<MultiRunResult | null>(null);
 
   const [speed, setSpeed] = useState<SimSpeed>('medium');
   const [maxSpins, setMaxSpins] = useState(config.maxSpins);
@@ -322,6 +337,32 @@ export function App() {
     setIsRunning(false);
   }
 
+  // Multi-run: esegue N simulazioni istantanee indipendenti e calcola statistiche aggregate
+  const handleMultiRun = useCallback(async () => {
+    const strategy = strategyRef.current ?? compiledStrategy;
+    if (!strategy) return;
+
+    const localStrategy = strategy;
+    const localConfig = config;
+    const localNumRuns = numRuns;
+
+    setIsMultiRunning(true);
+
+    // Wrap in setTimeout(0) per non bloccare il browser prima di avviare il loop
+    await new Promise<void>((resolve) => {
+      setTimeout(() => {
+        const results: SimulationResult[] = [];
+        for (let i = 0; i < localNumRuns; i++) {
+          results.push(runSimulation(localStrategy, localConfig));
+        }
+        setMultiRunResult(computeMultiRunResult(results));
+        resolve();
+      }, 0);
+    });
+
+    setIsMultiRunning(false);
+  }, [compiledStrategy, config, numRuns]);
+
   function handleSave() {
     if (!code.trim()) return;
 
@@ -415,14 +456,18 @@ export function App() {
             <SimulationPanel
               lastRecord={lastRecord}
               isRunning={isRunning}
+              isMultiRunning={isMultiRunning}
               hasStrategy={compiledStrategy !== null}
               onSingleSpin={handleSingleSpin}
               onSimulate={handleSimulate}
               onStop={handleStop}
+              onMultiRun={handleMultiRun}
               speed={speed}
               onSpeedChange={setSpeed}
               maxSpins={maxSpins}
               onMaxSpinsChange={setMaxSpins}
+              numRuns={numRuns}
+              onNumRunsChange={setNumRuns}
             />
             <AnalyticsPanel
               result={finalResult}
@@ -430,6 +475,7 @@ export function App() {
               targetBankroll={config.targetBankroll}
               currentBankroll={currentBankroll}
               liveRecords={liveRecords}
+              multiRunResult={multiRunResult}
             />
           </div>
         </main>

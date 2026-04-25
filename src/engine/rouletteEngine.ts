@@ -127,6 +127,62 @@ export interface SimulationResult {
   stopReason: 'max_spins' | 'ruin' | 'target_reached';
 }
 
+// --- Multi-run (Monte Carlo) types and helpers ---
+
+export interface MultiRunResult {
+  runs: SimulationResult[];
+  ruinRate: number;              // fraction 0..1 of runs that ended in ruin
+  targetRate: number;            // fraction 0..1 of runs that reached target
+  medianFinalBankroll: number;
+  meanFinalBankroll: number;
+  p10FinalBankroll: number;      // 10th percentile of final bankrolls
+  p90FinalBankroll: number;      // 90th percentile of final bankrolls
+  medianNetProfit: number;
+  medianMaxDrawdown: number;
+  medianWinRate: number;
+}
+
+function _median(sorted: number[]): number {
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function _percentile(sorted: number[], p: number): number {
+  const idx = (p / 100) * (sorted.length - 1);
+  const lower = Math.floor(idx);
+  const upper = Math.ceil(idx);
+  if (lower === upper) return sorted[lower];
+  return sorted[lower] + (sorted[upper] - sorted[lower]) * (idx - lower);
+}
+
+export function computeMultiRunResult(runs: SimulationResult[]): MultiRunResult {
+  if (runs.length === 0) throw new Error('computeMultiRunResult requires at least one run');
+
+  const n = runs.length;
+  const ruinCount = runs.filter((r) => r.stopReason === 'ruin').length;
+  const targetCount = runs.filter((r) => r.stopReason === 'target_reached').length;
+
+  const finalBankrolls = runs.map((r) => r.finalBankroll).sort((a, b) => a - b);
+  const netProfits = runs.map((r) => r.netProfit).sort((a, b) => a - b);
+  const maxDrawdowns = runs.map((r) => r.maxDrawdown).sort((a, b) => a - b);
+  const winRates = runs.map((r) => r.winRate).sort((a, b) => a - b);
+
+  return {
+    runs,
+    ruinRate: ruinCount / n,
+    targetRate: targetCount / n,
+    medianFinalBankroll: _median(finalBankrolls),
+    meanFinalBankroll: finalBankrolls.reduce((s, v) => s + v, 0) / n,
+    p10FinalBankroll: _percentile(finalBankrolls, 10),
+    p90FinalBankroll: _percentile(finalBankrolls, 90),
+    medianNetProfit: _median(netProfits),
+    medianMaxDrawdown: _median(maxDrawdowns),
+    medianWinRate: _median(winRates),
+  };
+}
+
+// -------------------------------------------------
+
 export function runSimulation(strategy: Strategy, config: SimulationConfig): SimulationResult {
   const { initialBankroll, maxSpins, targetBankroll } = config;
   let bankroll = initialBankroll;
