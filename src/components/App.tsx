@@ -379,6 +379,14 @@ export function App() {
     setStrategies(loadStrategies());
   }
 
+  function handleLoadPreset(presetCode: string) {
+    setCode(presetCode);
+    setActiveStrategyId(null); // preset non appartengono a localStorage
+    setCompiledStrategy(null);
+    setCompileError(null);
+    resetSimulation(config.initialBankroll);
+  }
+
   function handleReset() {
     setCode(MARTINGALE_CODE);
     setCompiledStrategy(null);
@@ -437,6 +445,7 @@ export function App() {
           onDeleteStrategy={handleDeleteStrategy}
           onDuplicateStrategy={handleDuplicateStrategy}
           onRenameStrategy={handleRenameStrategy}
+          onLoadPreset={handleLoadPreset}
           config={config}
           onConfigChange={handleConfigChange}
         />

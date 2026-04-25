@@ -13,6 +13,7 @@ interface SidebarProps {
   onDeleteStrategy: (id: string) => void;
   onDuplicateStrategy: (strategy: SavedStrategy) => void;
   onRenameStrategy: (id: string, name: string) => void;
+  onLoadPreset: (code: string) => void;
   config: SimulationConfig;
   onConfigChange: (config: SimulationConfig) => void;
 }
@@ -24,6 +25,7 @@ export function Sidebar({
   onDeleteStrategy,
   onDuplicateStrategy,
   onRenameStrategy,
+  onLoadPreset,
   config,
   onConfigChange,
 }: SidebarProps) {
@@ -42,6 +44,7 @@ export function Sidebar({
             onDelete={onDeleteStrategy}
             onDuplicate={onDuplicateStrategy}
             onRename={onRenameStrategy}
+            onLoadPreset={onLoadPreset}
           />
         </div>
       </div>
