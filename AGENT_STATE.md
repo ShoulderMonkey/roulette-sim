@@ -1,12 +1,12 @@
-# AGENT_STATE — aggiornato: 2026-04-25 (sessione 4)
+# AGENT_STATE — aggiornato: 2026-08-04 (sessione 5)
 
 ## Stato build
-- type-check: PASS
+- type-check: PASS (invariato — sessione solo documentazione)
 - build: PASS (warning chunk Monaco atteso, non è errore)
 
 ## Sessione corrente
-- Tipo: FEATURE
-- Richiesta utente: "crea un preset delle strategie più utilizzate e popolari e visualizziamole tra le strategie salvate"
+- Tipo: FEATURE (solo docs)
+- Richiesta utente: "lets add a live preview section on the readme for this link: https://stackblitz.com/~/github.com/ShoulderMonkey/roulette-sim"
 - Completato: sì
 
 ## TODO aperti
@@ -27,11 +27,7 @@
 | 2026-04-24 | `liveRecords` state separato in App.tsx per P&L real-time | Aggiornare `finalResult` ad ogni tick | Evita ricalcolo statistiche complete ad ogni spin |
 
 ## File modificati questa sessione
-- `src/examples/presets.ts` — created: 8 preset strategie popolari (Flat Betting, Martingala, D'Alembert, Fibonacci, Paroli, Labouchère, Oscar's Grind, James Bond)
-- `src/components/Sidebar/StrategyLibrary.tsx` — modified: sezione preset (sola lettura) + prop `onLoadPreset`
-- `src/components/Sidebar/StrategyLibrary.module.css` — modified: stili `.sectionLabel`, `.loadBtn`, `.root`
-- `src/components/Sidebar/Sidebar.tsx` — modified: prop `onLoadPreset` passthrough
-- `src/components/App.tsx` — modified: handler `handleLoadPreset`
+- `README.md` — modified: aggiunta sezione "Live preview" con link StackBlitz (https://stackblitz.com/~/github.com/ShoulderMonkey/roulette-sim)
 
 ## Note per la prossima sessione
 - Multi-run: il pulsante `×N` (N configurabile, default 100, max 10.000) esegue N simulazioni istantanee
