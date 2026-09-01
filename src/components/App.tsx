@@ -1,6 +1,7 @@
 // src/components/App.tsx
 // MODIFIED 2026-04-25: added multi-run (Monte Carlo) state and handler
-import { useState, useCallback, useRef, useEffect } from 'react';
+// MODIFIED 2026-09-01: config derivato da baseConfig + maxSpins (era un useEffect di sincronizzazione)
+import { useState, useCallback, useRef, useMemo } from 'react';
 import { Sidebar } from './Sidebar/Sidebar';
 import { EditorPanel } from './EditorPanel/EditorPanel';
 import { SimulationPanel } from './SimulationPanel/SimulationPanel';
@@ -33,7 +34,7 @@ export function App() {
   const [code, setCode] = useState(MARTINGALE_CODE);
   const [strategies, setStrategies] = useState<SavedStrategy[]>(() => loadStrategies());
   const [activeStrategyId, setActiveStrategyId] = useState<string | null>(null);
-  const [config, setConfig] = useState<SimulationConfig>(DEFAULT_CONFIG);
+  const [baseConfig, setBaseConfig] = useState<SimulationConfig>(DEFAULT_CONFIG);
 
   const [compiledStrategy, setCompiledStrategy] = useState<Strategy | null>(null);
   const [compileError, setCompileError] = useState<CompileError | null>(null);
@@ -42,7 +43,7 @@ export function App() {
   // Stato simulazione singola
   const [lastRecord, setLastRecord] = useState<SpinRecord | null>(null);
   const [isRunning, setIsRunning] = useState(false);
-  const [currentBankroll, setCurrentBankroll] = useState(config.initialBankroll);
+  const [currentBankroll, setCurrentBankroll] = useState(DEFAULT_CONFIG.initialBankroll);
   const [finalResult, setFinalResult] = useState<SimulationResult | null>(null);
   const [liveRecords, setLiveRecords] = useState<SpinRecord[]>([]);
 
@@ -52,7 +53,15 @@ export function App() {
   const [multiRunResult, setMultiRunResult] = useState<MultiRunResult | null>(null);
 
   const [speed, setSpeed] = useState<SimSpeed>('medium');
-  const [maxSpins, setMaxSpins] = useState(config.maxSpins);
+  const [maxSpins, setMaxSpins] = useState(DEFAULT_CONFIG.maxSpins);
+
+  // DECISION: `config` è derivato da baseConfig + maxSpins invece di essere tenuto in sync
+  // con un useEffect. maxSpins si modifica da due punti (SpinControls e il pannello di
+  // configurazione): derivarlo tiene allineate le due sorgenti senza un render di rimbalzo.
+  const config: SimulationConfig = useMemo(
+    () => ({ ...baseConfig, maxSpins }),
+    [baseConfig, maxSpins]
+  );
 
   // Refs per simulazione in background
   const stopRef = useRef(false);
@@ -65,11 +74,6 @@ export function App() {
     records: SpinRecord[];
     spinIndex: number;
   } | null>(null);
-
-  // Aggiorna il config quando cambiano i maxSpins
-  useEffect(() => {
-    setConfig((prev) => ({ ...prev, maxSpins }));
-  }, [maxSpins]);
 
   // Compila la strategia
   async function handleRun() {
@@ -426,7 +430,7 @@ export function App() {
   }
 
   function handleConfigChange(newConfig: SimulationConfig) {
-    setConfig(newConfig);
+    setBaseConfig(newConfig);
     setMaxSpins(newConfig.maxSpins);
     resetSimulation(newConfig.initialBankroll);
   }

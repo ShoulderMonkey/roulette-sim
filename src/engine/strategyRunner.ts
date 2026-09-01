@@ -45,7 +45,6 @@ export async function compileStrategy(tsCode: string): Promise<CompileResult> {
     // DECISION: new Function crea un nuovo scope in cui i globali elencati sotto sono
     // oscurati a undefined. Isolamento da accessi accidentali, non sandbox di sicurezza:
     // vedi il commento in testa a compileStrategy.
-    // eslint-disable-next-line @typescript-eslint/no-implied-eval
     const factory = new Function(
       // Parametri disponibili nel codice utente
       'exports',
@@ -164,16 +163,16 @@ function transpileTypeScript(tsCode: string): string {
   js = js.replace(/export\s+default\s+/g, 'module.exports = ');
 
   // Rimuovi type annotations nelle dichiarazioni di variabili: "const x: Type ="
-  js = js.replace(/:\s*[A-Z][A-Za-z<>\[\]|,\s]*(?=\s*[=,;)\n])/g, '');
+  js = js.replace(/:\s*[A-Z][A-Za-z<>[\]|,\s]*(?=\s*[=,;)\n])/g, '');
 
   // Rimuovi type assertions "as Type"
-  js = js.replace(/\s+as\s+[A-Za-z<>\[\]|,\s]+/g, '');
+  js = js.replace(/\s+as\s+[A-Za-z<>[\]|,\s]+/g, '');
 
   // Rimuovi tipi parametri funzione: "(param: Type)" → "(param)"
-  js = js.replace(/(\w+)\s*:\s*[A-Za-z<>\[\]|,\s.]+(?=[,)])/g, '$1');
+  js = js.replace(/(\w+)\s*:\s*[A-Za-z<>[\]|,\s.]+(?=[,)])/g, '$1');
 
   // Rimuovi return type annotations: "): ReturnType {"
-  js = js.replace(/\)\s*:\s*[A-Za-z<>\[\]|,\s]+\s*(?=\{)/g, ') ');
+  js = js.replace(/\)\s*:\s*[A-Za-z<>[\]|,\s]+\s*(?=\{)/g, ') ');
 
   return js;
 }

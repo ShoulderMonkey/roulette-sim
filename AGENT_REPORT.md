@@ -112,6 +112,7 @@ Resta una devDependency: non entra nel bundle di produzione.
 | Criterio | Stato |
 |----------|-------|
 | `npm test` — 84 test su motore e sandbox | ✅ PASS |
+| `npm run lint` senza errori né warning | ✅ PASS |
 | `tsc --noEmit` senza errori | ✅ PASS |
 | `vite build` senza errori | ✅ PASS (warning chunk size Monaco è atteso) |
 | Motore simulazione corretto | ✅ Payout verificati, stop conditions implementate |

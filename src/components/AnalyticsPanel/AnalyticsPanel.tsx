@@ -1,7 +1,8 @@
 // src/components/AnalyticsPanel/AnalyticsPanel.tsx
 // MODIFIED 2026-04-24: added liveRecords prop for real-time P&L chart during animated simulation
 // MODIFIED 2026-04-25: added multi-run tab with MultiRunChart and MultiRunStats
-import { useState, useEffect } from 'react';
+// MODIFIED 2026-09-01: tab attivo derivato (era un useEffect che forzava setActiveTab)
+import { useState } from 'react';
 import type { SimulationResult, SpinRecord, MultiRunResult } from '../../engine/rouletteEngine';
 import { PLChart } from './PLChart';
 import { StatsCard } from './StatsCard';
@@ -29,12 +30,20 @@ export function AnalyticsPanel({
   liveRecords,
   multiRunResult,
 }: AnalyticsPanelProps) {
-  const [activeTab, setActiveTab] = useState<Tab>('single');
+  // DECISION: il tab attivo è derivato invece di essere forzato da un useEffect.
+  // La scelta manuale vale finché il multiRunResult resta lo stesso: quando ne arriva uno
+  // nuovo la derivazione torna su 'multi', esattamente come faceva l'effect precedente.
+  const [tabChoice, setTabChoice] = useState<{ tab: Tab; forResult: MultiRunResult | null }>({
+    tab: 'single',
+    forResult: null,
+  });
 
-  // Auto-switch to multi tab when a new multi-run result arrives
-  useEffect(() => {
-    if (multiRunResult) setActiveTab('multi');
-  }, [multiRunResult]);
+  const activeTab: Tab =
+    tabChoice.forResult === multiRunResult
+      ? tabChoice.tab
+      : multiRunResult
+        ? 'multi'
+        : 'single';
 
   const chartRecords = result?.records ?? liveRecords;
 
@@ -43,13 +52,13 @@ export function AnalyticsPanel({
       <div className={styles.tabBar}>
         <button
           className={`${styles.tab} ${activeTab === 'single' ? styles.tabActive : ''}`}
-          onClick={() => setActiveTab('single')}
+          onClick={() => setTabChoice({ tab: 'single', forResult: multiRunResult })}
         >
           Singola
         </button>
         <button
           className={`${styles.tab} ${activeTab === 'multi' ? styles.tabActive : ''} ${!multiRunResult ? styles.tabDisabled : ''}`}
-          onClick={() => multiRunResult && setActiveTab('multi')}
+          onClick={() => multiRunResult && setTabChoice({ tab: 'multi', forResult: multiRunResult })}
           disabled={!multiRunResult}
           title={!multiRunResult ? 'Esegui prima una simulazione multi-run' : undefined}
         >
