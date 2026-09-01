@@ -135,3 +135,7 @@ src/
 
 - **Session history**: persist past simulation results with summary KPIs
 - **Robust TypeScript transpiler**: the current regex-based stripper does not handle complex generics, decorators, or namespaces
+
+## License
+
+[MIT](LICENSE) © 2026 Lorenzo Bartolini
