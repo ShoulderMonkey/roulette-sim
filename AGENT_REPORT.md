@@ -48,6 +48,8 @@ npm run dev
 | `src/components/AnalyticsPanel/BankrollGauge.tsx` | Barra progresso bankroll attuale vs iniziale vs target |
 | `src/components/AnalyticsPanel/BankrollGauge.module.css` | Stili gauge |
 | `src/index.css` | Reset CSS globale e scrollbar dark |
+| `src/engine/rouletteEngine.test.ts` | Test del motore: payout di ogni `BetType`, classificazione dei 37 numeri, condizioni di stop, drawdown, statistiche multi-run |
+| `src/engine/strategyRunner.test.ts` | Test della sandbox: violazioni del contratto `Strategy`, compilazione ed esecuzione, isolamento delle eccezioni di `getBets` |
 
 ---
 
@@ -58,6 +60,15 @@ npm run dev
 | `recharts` | Grafico P&L spin-by-spin con aggiornamento in tempo reale |
 | `@monaco-editor/react` | Editor TypeScript con intellisense (VS Code engine) |
 | `lucide-react` | Icone UI leggere e consistenti |
+
+### Dipendenze di sviluppo aggiunte fuori dal Passo 1
+
+`// ADDED_DEP: vitest — motivazione:` il prompt non prevedeva una suite di test, ma il motore di
+simulazione (payout, condizioni di stop, drawdown, statistiche multi-run) è la parte del progetto
+in cui un errore è silenzioso: produce numeri plausibili ma sbagliati, che nessun controllo di
+tipo o di build può intercettare. `vitest` è la scelta obbligata a parità di stack — riusa la
+configurazione Vite già presente e non introduce né un secondo bundler né un transform separato.
+Resta una devDependency: non entra nel bundle di produzione.
 
 ---
 
@@ -100,6 +111,7 @@ npm run dev
 
 | Criterio | Stato |
 |----------|-------|
+| `npm test` — 84 test su motore e sandbox | ✅ PASS |
 | `tsc --noEmit` senza errori | ✅ PASS |
 | `vite build` senza errori | ✅ PASS (warning chunk size Monaco è atteso) |
 | Motore simulazione corretto | ✅ Payout verificati, stop conditions implementate |

@@ -5,8 +5,13 @@ React + Vite + TypeScript. Tutto client-side, nessun backend.
 
 ## Comandi essenziali
 - `npm run dev` — avvia dev server su localhost:5173
+- `npm test` — suite di test del motore (`vitest run`)
 - `npm run type-check` — verifica TypeScript senza build (`tsc -p tsconfig.app.json --noEmit`)
+- `npm run lint` — ESLint su tutta la codebase (`eslint .`)
 - `npm run build` — build di produzione (`tsc -b && vite build`)
+
+Il quality gate prima di dichiarare una sessione completata è: `npm test` + `npm run type-check`
++ `npm run build`, tutti e tre verdi.
 
 ## Contratto pubblico (NON modificare senza approvazione utente)
 Il file `src/types/strategy.ts` definisce le interfacce `Strategy`, `Bet`, `BetType`,

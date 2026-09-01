@@ -19,7 +19,7 @@ The prompt defines:
 - A strict TypeScript contract (`Strategy` interface) that the agent must not break without explicit approval
 - A multi-phase development process (scaffolding, engine, sandbox, UI, persistence)
 - A bootstrap phase that tells the agent how to resume work in later sessions
-- Quality gates: the agent cannot declare work done unless `tsc --noEmit` and `vite build` both pass
+- Quality gates: the agent cannot declare work done unless `npm test`, `tsc --noEmit` and `vite build` all pass
 
 The prompt is the only hand-written document. The agent generates and keeps current three more,
 each with a distinct role — do not confuse them:
@@ -63,7 +63,9 @@ npm run dev
 Open [http://localhost:5173](http://localhost:5173).
 
 ```bash
+npm test             # Engine test suite (Vitest)
 npm run type-check   # TypeScript check without building
+npm run lint         # ESLint
 npm run build        # Production build
 ```
 

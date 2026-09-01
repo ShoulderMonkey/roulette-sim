@@ -387,15 +387,18 @@ dopo ogni vincita). Questa strategia deve:
 3. Avere commenti inline che spiegano la logica, così l'utente capisce come scrivere
    le proprie strategie
 
-### Passo 9 — Build e verifica
+### Passo 9 — Test, build e verifica
 
 ```bash
+npm test             # vitest run — suite di test del motore di simulazione
 npm run type-check   # tsc --noEmit
 npm run build        # vite build
 ```
 
-SE uno dei due comandi fallisce, correggi gli errori prima di procedere.
-NON consegnare il progetto con errori TypeScript o errori di build.
+SE uno dei tre comandi fallisce, correggi gli errori prima di procedere.
+NON consegnare il progetto con test rossi, errori TypeScript o errori di build.
+Ogni modifica al motore (`src/engine/`) deve essere coperta da test in
+`src/engine/*.test.ts`: se cambi il comportamento del motore, aggiorna o aggiungi i test.
 
 ### Passo 10 — Report sessione
 
