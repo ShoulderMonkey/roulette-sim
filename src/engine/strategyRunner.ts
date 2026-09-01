@@ -17,9 +17,20 @@ function isCompileError(result: CompileResult): result is CompileError {
 export { isCompileError };
 
 /**
- * Transpila il codice TypeScript dell'utente e lo esegue in un contesto sandboxato.
- * Usa new Function() con argomenti espliciti per isolare il codice utente.
- * Non può accedere a window, document, fetch, localStorage.
+ * MODIFIED 2026-09-01: riformulata la descrizione dell'isolamento — richiesta:
+ * "new Function con globali oscurate è un isolamento da accessi accidentali, non un
+ * confine di sicurezza"
+ *
+ * Transpila il codice TypeScript dell'utente e lo esegue in uno scope isolato, tramite
+ * new Function() con argomenti espliciti (mai `eval` diretto): il codice riceve solo
+ * `exports` e `module`, e a runtime il solo StrategyContext.
+ *
+ * NON è un confine di sicurezza. Oscurare window/document/fetch/localStorage difende da
+ * accessi accidentali — una strategia non tocca il DOM o le strategie salvate per sbaglio,
+ * e una che lancia un'eccezione salta il giro invece di far cadere la simulazione — ma non
+ * contiene codice ostile: chi vuole raggiungere il runtime ci arriva comunque. Non serve
+ * che lo faccia: il codice eseguito è dell'utente stesso, gira in locale nel suo browser,
+ * non c'è backend e nessun dato lascia la pagina.
  */
 export async function compileStrategy(tsCode: string): Promise<CompileResult> {
   try {
@@ -31,9 +42,9 @@ export async function compileStrategy(tsCode: string): Promise<CompileResult> {
 
     const jsCode = transpileTypeScript(tsCode);
 
-    // Crea una funzione sandboxata con solo le variabili necessarie
-    // DECISION: new Function crea un nuovo scope che NON ha accesso a window/document/fetch
-    // perché queste variabili non vengono passate come parametri.
+    // DECISION: new Function crea un nuovo scope in cui i globali elencati sotto sono
+    // oscurati a undefined. Isolamento da accessi accidentali, non sandbox di sicurezza:
+    // vedi il commento in testa a compileStrategy.
     // eslint-disable-next-line @typescript-eslint/no-implied-eval
     const factory = new Function(
       // Parametri disponibili nel codice utente
@@ -42,7 +53,7 @@ export async function compileStrategy(tsCode: string): Promise<CompileResult> {
       // Corpo della funzione
       `
       "use strict";
-      // Blocca accesso a oggetti globali pericolosi
+      // Oscura i globali di uso comune, così non finiscono in mano a una strategia per sbaglio
       const window = undefined;
       const document = undefined;
       const fetch = undefined;

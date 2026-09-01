@@ -41,6 +41,8 @@ frontend project, without any manual code editing.
 - Watch the **P&L chart update in real time** spin by spin
 - Track statistics: win rate, net profit, max drawdown, stop reason
 - Save and manage multiple strategies in a local library (persisted in `localStorage`)
+- Load one of 8 **popular strategy presets** — Flat Betting, Martingale, D'Alembert, Fibonacci, Paroli, Labouchère, Oscar's Grind, James Bond — straight into the editor as a starting point
+- Run a **multi-run Monte Carlo batch**: ×N independent simulations (default 100, up to 10,000) of the same strategy, summarised as ruin rate, target rate, mean, median and p10/p90 percentiles of the final bankroll, over an overlay chart of the sampled trajectories
 - Configure bankroll, max spins, target bankroll, and simulation speed
 
 ## Tech stack
@@ -86,7 +88,20 @@ const strategy: Strategy = {
 export default strategy;
 ```
 
-The `context` object gives you access to current bankroll, initial bankroll, full spin history, and the bets placed (and whether they won) on each previous spin.
+The `context` object gives you access to current bankroll, initial bankroll, the bankroll after the previous spin, the full spin history, and the bets placed (and whether they won) on each previous spin.
+
+### How your code is executed
+
+Your strategy is transpiled and run with `new Function`, not `eval`, in a scope where `window`,
+`document`, `fetch`, `localStorage` and similar globals are shadowed to `undefined`, and where the
+only value handed in is the `StrategyContext`.
+
+Treat that as **isolation from accidental access, not as a security boundary**: a determined piece
+of code can still reach the runtime, and nothing here is designed to contain hostile input. It does
+not need to be — the code being run is your own, it runs locally in your own browser, and there is
+no backend, no account and no data leaving the page. The shadowing exists so that a strategy cannot
+casually touch the DOM or the saved-strategy storage by mistake, and so that a strategy that throws
+degrades to "skip this spin" instead of taking the simulation down with it.
 
 ### Supported bet types
 
@@ -104,15 +119,16 @@ The `context` object gives you access to current bankroll, initial bankroll, ful
 ```
 src/
 ├── types/strategy.ts          # Public contract — Strategy, Bet, BetType, SpinResult, StrategyContext
-├── engine/rouletteEngine.ts   # spinWheel, resolveBets, runSimulation
-├── engine/strategyRunner.ts   # TypeScript sandbox (new Function, not eval)
+├── engine/rouletteEngine.ts   # spinWheel, resolveBets, runSimulation, computeMultiRunResult
+├── engine/strategyRunner.ts   # Compiles user strategies and runs them in an isolated scope
+├── engine/*.test.ts           # Vitest suite for the two modules above
 ├── store/strategyStore.ts     # localStorage CRUD (centralized)
-├── examples/                  # Martingale example
+├── examples/                  # Martingale example + the 8 strategy presets
 └── components/
-    ├── Sidebar/               # Strategy library + simulation config
+    ├── Sidebar/               # Strategy library + presets + simulation config
     ├── EditorPanel/           # Monaco editor + docs tab
-    ├── SimulationPanel/       # Roulette wheel SVG + spin controls
-    └── AnalyticsPanel/        # P&L chart + stats + bankroll gauge
+    ├── SimulationPanel/       # Roulette wheel SVG + spin controls + multi-run trigger
+    └── AnalyticsPanel/        # P&L chart + stats + bankroll gauge + multi-run tab
 ```
 
 ## Open TODOs
